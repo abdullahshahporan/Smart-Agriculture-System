@@ -216,6 +216,44 @@ class FirebaseService {
       return WeatherData.defaultValues();
     }
   }
+  Future<double> getLastSessionWaterUsage() async {
+    try {
+      final snapshot = await FirebaseDatabase.instance.ref('water/lastSession').get();
+      if (snapshot.exists && snapshot.value != null) {
+        return (snapshot.value as num).toDouble();
+      } else {
+        print('⚠️ No data found for lastSession');
+        return 0.0; // Default value if no data exists
+      }
+    } catch (e) {
+      print('❌ Error fetching lastSession: $e');
+      return 0.0; // Default value in case of error
+    }
+  }
+  Stream<double> getWaterUsageStream() {
+    return FirebaseDatabase.instance
+        .ref('water/lastSession') // Ensure the correct Firebase path
+        .onValue
+        .map((event) => (event.snapshot.value as num).toDouble());
+  }
+  Future<void> updateSystemMode(String mode) async {
+    try {
+      // Initialize Firebase Database
+      final DatabaseReference database = FirebaseDatabase.instance.ref();
+
+      // Update the mode field in systemStatus
+      await database.child('systemStatus').update({'mode': mode});
+
+      // Optionally, update the lastUpdated timestamp
+      await database.child('systemStatus').update({
+        'lastUpdated': DateTime.now().millisecondsSinceEpoch,
+      });
+
+      print('✅ Mode updated to $mode successfully');
+    } catch (e) {
+      print('❌ Error updating mode: $e');
+    }
+  }
 
   /// Get system status as a stream for real-time updates
   Stream<SystemStatus> getSystemStatusStream() {
@@ -323,4 +361,5 @@ class FirebaseService {
       return false;
     }
   }
+
 }

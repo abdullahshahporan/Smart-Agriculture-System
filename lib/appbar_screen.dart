@@ -1,12 +1,12 @@
 import 'package:flutter/material.dart';
 import 'package:intl/intl.dart';
 import 'package:provider/provider.dart';
-import 'language_provider.dart';
+//import 'language_provider.dart';
 
 class AppBarScreen extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
-    final languageProvider = context.watch<LanguageProvider>();
+    //final languageProvider = context.watch<LanguageProvider>();
     final currentDateTime = DateFormat('MMM dd, yyyy • HH:mm').format(DateTime.now());
 
     return AppBar(
@@ -26,7 +26,7 @@ class AppBarScreen extends StatelessWidget {
         mainAxisAlignment: MainAxisAlignment.center,
         children: [
           const Text(
-            'Everything',
+            'Smart Agriculture Management',
             style: TextStyle(
               fontSize: 22,
               fontWeight: FontWeight.w600,
@@ -48,7 +48,7 @@ class AppBarScreen extends StatelessWidget {
       actions: [
         Padding(
           padding: const EdgeInsets.only(right: 16.0),
-          child: Center(
+          /*child: Center(
             child: GestureDetector(
               onTap: () {
                 final lp = context.read<LanguageProvider>();
@@ -128,7 +128,7 @@ class AppBarScreen extends StatelessWidget {
                 ),
               ),
             ),
-          ),
+          ),*/
         ),
       ],
     );
